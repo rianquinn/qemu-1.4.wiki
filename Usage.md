@@ -40,11 +40,3 @@ If you plan to test these changes you will need to rebuild the images themselves
 Once you have completed a bug, you should have a set of changed in the QEMU code. Commit these changes to git, and then you can run to create a patch file that can be submitted for review. 
 
     git format-patch
-
-### Notes:
-
-The update script uses "git diff" to generate the patch that is provided to the meta layer. If you commit your changed, git diff will no longer see your changes, in which case, you will need to:
-* Generate a patch from the commit
-* Manually add the patch to the meta layer
-* Add the patch to the two template files so that they are loaded on the next use of the upload script
-* Once complete, you will need to squash your commits into a single patch file for review
