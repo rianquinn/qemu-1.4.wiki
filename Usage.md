@@ -19,4 +19,4 @@ This script will take a diff of your changes, generate a patch, and upload this 
     T2: MACHINE=xenclient-stubdomain ./bb -c cleanall xenclient-stubdomain-initramfs-image
     T2: MACHINE=xenclient-stubdomain ./bb qemu-dm-stubdom
     T2: MACHINE=xenclient-stubdomain ./bb xenclient-stubdomain-initramfs-image
-    T2: cd ../; ./do_build -s ship; cd build
+    T2: cd ../; ./do_build.sh -s ship; cd build
