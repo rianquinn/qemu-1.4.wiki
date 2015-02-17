@@ -32,8 +32,8 @@ The other way to use this script, is to increase the rev, each time you make a c
 
 If you plan to test these changes you will need to rebuild the images themselves, and then rerun the "ship" command in order to create the final iso/netboot for testing.  
 
-    T2: MACHINE=xenclient-dom0 ./bb -c cleanall xenclient-dom0-initramfs-image
-    T2: MACHINE=xenclient-dom0 ./bb xenclient-dom0-initramfs-image
+    T2: MACHINE=xenclient-dom0 ./bb -c cleanall xenclient-initramfs-image
+    T2: MACHINE=xenclient-dom0 ./bb xenclient-initramfs-image
     cd ..
     ./do_build -s ship
 
