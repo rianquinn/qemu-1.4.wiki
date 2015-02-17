@@ -10,41 +10,13 @@ This script will take a diff of your changes, generate a patch, and upload this 
 
     ./update-meta-layer.sh ~/openxt/builds/qemu14/ 10
 
-There are two ways to use this script. The first is to leave the rev # the same. To do this, you would do the following (T1 and T2 stand for terminal 1 and terminal 2, assuming that T1 is your qemu-1.4 dir, and T2 is the build folder for your OpenXT build):
-
     T1: ./update-meta-layer.sh ~/openxt/builds/qemu14/ 10
     T2: MACHINE=xenclient-dom0 ./bb -c cleanall qemu-dm
+    T2: MACHINE=xenclient-dom0 ./bb -c cleanall xenclient-dom0-image
     T2: MACHINE=xenclient-dom0 ./bb qemu-dm
-
-This will rebuild all of qemu-dm. If you are working in a stubdomain, you need to do the following:
-
-    T1: ./update-meta-layer.sh ~/openxt/builds/qemu14/ 10
+    T2: MACHINE=xenclient-dom0 ./bb xenclient-dom0-image
     T2: MACHINE=xenclient-stubdomain ./bb -c cleanall qemu-dm-stubdom
-    T2: MACHINE=xenclient-stubdomain ./bb qemu-dm-stubdom
-
-The other way to use this script, is to increase the rev, each time you make a change to QEMU. This will cause openembedded to detect your change, and rebuild. 
-
-    T1: ./update-meta-layer.sh ~/openxt/builds/qemu14/ 10
-    T2: MACHINE=xenclient-dom0 ./bb qemu-dm
-
-    T1: ./update-meta-layer.sh ~/openxt/builds/qemu14/ 11
-    T2: MACHINE=xenclient-dom0 ./bb qemu-dm
-
-If you plan to test these changes you will need to rebuild the images themselves, and then rerun the "ship" command in order to create the final iso/netboot for testing.  
-
-    T2: MACHINE=xenclient-dom0 ./bb -c cleanall xenclient-initramfs-image
-    T2: MACHINE=xenclient-dom0 ./bb xenclient-initramfs-image
-    cd ..
-    ./do_build -s ship
-
-or
-
     T2: MACHINE=xenclient-stubdomain ./bb -c cleanall xenclient-stubdomain-initramfs-image
+    T2: MACHINE=xenclient-stubdomain ./bb qemu-dm-stubdom
     T2: MACHINE=xenclient-stubdomain ./bb xenclient-stubdomain-initramfs-image
-    cd ..
-    ./do_build -s ship
-
-
-Once you have completed a bug, you should have a set of changed in the QEMU code. Commit these changes to git, and then you can run to create a patch file that can be submitted for review. 
-
-    git format-patch
+    T2: cd ../; ./do_build -s ship; cd build
