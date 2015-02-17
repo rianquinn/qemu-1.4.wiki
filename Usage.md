@@ -32,10 +32,18 @@ The other way to use this script, is to increase the rev, each time you make a c
 
 If you plan to test these changes you will need to rebuild the images themselves, and then rerun the "ship" command in order to create the final iso/netboot for testing.  
 
-    T2: MACHINE=xenclient-dom0 ./bb -c cleanall xenclient-dom-initramfs-image
-    T2: MACHINE=xenclient-dom0 ./bb xenclient-dom-initramfs-image
+    T2: MACHINE=xenclient-dom0 ./bb -c cleanall xenclient-dom0-initramfs-image
+    T2: MACHINE=xenclient-dom0 ./bb xenclient-dom0-initramfs-image
     cd ..
     ./do_build -s ship
+
+or
+
+    T2: MACHINE=xenclient-stubdomain ./bb -c cleanall xenclient-stubdomain-initramfs-image
+    T2: MACHINE=xenclient-stubdomain ./bb xenclient-stubdomain-initramfs-image
+    cd ..
+    ./do_build -s ship
+
 
 Once you have completed a bug, you should have a set of changed in the QEMU code. Commit these changes to git, and then you can run to create a patch file that can be submitted for review. 
 
