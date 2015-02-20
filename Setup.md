@@ -12,7 +12,7 @@ This will download the QEMU meta layer into your build. For bitbake to see the n
     cd ..
     vim conf/bblayers.conf
 
-In this file add the following:
+In this file add the following to the bottom of the list:
 
     ${TOPDIR}/repos/meta-qemu-1.4-oxt \
 
